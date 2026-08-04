@@ -3,11 +3,14 @@ import { Sparkles, Heart, Palette, Rocket, Award, Camera } from 'lucide-react';
 
 export default function AboutTata() {
   const photos = [
-    { url: '/assets/tata/tata_smile_black.jpg', caption: 'Otaviano (Tatá) sorrindo para o mundo da ciência!' },
-    { url: '/assets/tata/tata_pool.jpg', caption: 'Tatá se divertindo no verão na piscina' },
-    { url: '/assets/tata/tata_thumbsup.jpg', caption: 'Joinha do Tatá para as invenções!' },
-    { url: '/assets/tata/tata_red.jpg', caption: 'Tatá pensando no próximo experimento científico' },
-    { url: '/assets/tata/tata_table_red.jpg', caption: 'No laboratório planejando novas cartelas de etiquetas' }
+    { url: '/assets/tata/tata_pool.jpg', caption: 'Otaviano (Tatá) se divertindo na piscina' },
+    { url: '/assets/tata/tata_bowtie.jpg', caption: 'Tatá elegante de gravata borboleta e suspensórios' },
+    { url: '/assets/tata/tata_experiment.jpg', caption: 'Tatá no laboratório testando um experimento de física' },
+    { url: '/assets/tata/tata_hat.jpg', caption: 'Tatá de chapéu olhando curioso para o futuro' },
+    { url: '/assets/tata/tata_smile_black.jpg', caption: 'Sorrisão do Tatá pronto para desenhar novas etiquetas' },
+    { url: '/assets/tata/tata_thumbsup.jpg', caption: 'Joinha do Tatá aprovando as invenções!' },
+    { url: '/assets/tata/tata_red.jpg', caption: 'Tatá imaginando novos temas de dinossauros espaciais' },
+    { url: '/assets/tata/tata_table_red.jpg', caption: 'No estúdio planejando novos projetos científicos' }
   ];
 
   return (
@@ -30,7 +33,7 @@ export default function AboutTata() {
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1.5rem' }}>
           <Camera size={22} color="#FF6B6B" />
           <h2 style={{ fontFamily: 'Fredoka, sans-serif', fontSize: '1.8rem' }}>
-            Galeria de Fotos Reais do Tatá
+            Galeria Completa de Fotos Reais do Tatá
           </h2>
         </div>
 

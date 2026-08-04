@@ -1,11 +1,22 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Sparkles, Palette, Atom, Rocket, ArrowRight, ShieldCheck, Heart, Flame, FlaskConical, Award } from 'lucide-react';
+import { Sparkles, Palette, Atom, Rocket, ArrowRight, ShieldCheck, Heart, Flame, FlaskConical, Award, Camera } from 'lucide-react';
 import ProductCard from '../components/ProductCard';
 
 export default function Home() {
   const [featuredProducts, setFeaturedProducts] = useState([]);
   const [tatartStickers, setTatartStickers] = useState([]);
+
+  // Photo slider state in Hero
+  const heroPhotos = [
+    { url: '/assets/tata/tata_pool.jpg', title: 'Tatá na Piscina', caption: 'Diversão e alegria no verão!' },
+    { url: '/assets/tata/tata_bowtie.jpg', title: 'Tatá de Gravata Borboleta', caption: 'Estilo e elegância do pequeno cientista!' },
+    { url: '/assets/tata/tata_experiment.jpg', title: 'Tatá no Laboratório', caption: 'Criando e testando experimentos reais!' },
+    { url: '/assets/tata/tata_hat.jpg', title: 'Tatá de Chapéu', caption: 'Olhar curioso para o mundo' },
+    { url: '/assets/tata/tata_smile_black.jpg', title: 'Sorrisão do Tatá', caption: 'Alegria de compartilhar ciência e arte' }
+  ];
+
+  const [currentPhotoIdx, setCurrentPhotoIdx] = useState(0);
 
   useEffect(() => {
     fetch('/api/products')
@@ -19,18 +30,21 @@ export default function Home() {
 
   return (
     <div>
-      {/* HERO SECTION */}
+      {/* HERO SECTION WITH BACKGROUND WATERMARK & INTERACTIVE PHOTO SHOWCASE */}
       <section style={{
         position: 'relative',
         padding: '4rem 0 5rem 0',
         overflow: 'hidden',
-        background: 'radial-gradient(circle at 80% 20%, rgba(17, 138, 178, 0.15) 0%, rgba(6, 214, 160, 0.05) 50%, transparent 100%)'
+        background: `linear-gradient(135deg, rgba(27, 27, 58, 0.94), rgba(17, 138, 178, 0.88)), url('${heroPhotos[currentPhotoIdx].url}') center/cover no-repeat fixed`,
+        color: '#FFFFFF'
       }}>
         <div className="container" style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
           gap: '3rem',
-          alignItems: 'center'
+          alignItems: 'center',
+          position: 'relative',
+          zIndex: 2
         }}>
           {/* Left Column: Copy & CTAs */}
           <div>
@@ -41,14 +55,15 @@ export default function Home() {
             <h1 style={{
               fontSize: 'clamp(2.5rem, 5vw, 3.8rem)',
               lineHeight: 1.1,
-              marginBottom: '1.25rem'
+              marginBottom: '1.25rem',
+              color: '#FFFFFF'
             }}>
               Aprender brincando com a ciência do <span className="text-gradient-tata">Tatá!</span> 🚀✨
             </h1>
 
             <p style={{
               fontSize: '1.15rem',
-              color: 'var(--color-text-muted)',
+              color: '#E2E8F0',
               marginBottom: '2rem',
               lineHeight: 1.6
             }}>
@@ -60,7 +75,7 @@ export default function Home() {
                 <Palette size={20} />
                 <span>Ver Artes do Tatá (8-10 anos)</span>
               </Link>
-              <Link to="/laboratorio-diy" className="btn btn-outline" style={{ fontSize: '1.05rem', padding: '0.9rem 1.8rem' }}>
+              <Link to="/laboratorio-diy" className="btn btn-yellow" style={{ fontSize: '1.05rem', padding: '0.9rem 1.8rem' }}>
                 <FlaskConical size={20} />
                 <span>Laboratório DIY</span>
               </Link>
@@ -68,7 +83,7 @@ export default function Home() {
 
             {/* Feature Highlights */}
             <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.88rem', fontWeight: 700, color: '#118AB2' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.88rem', fontWeight: 700, color: '#FFD166' }}>
                 <ShieldCheck size={18} /> Preço Máximo R$ 40
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.88rem', fontWeight: 700, color: '#06D6A0' }}>
@@ -80,22 +95,24 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Right Column: Otaviano Real Photo Hero Card */}
-          <div style={{ position: 'relative' }}>
+          {/* Right Column: Otaviano Interactive Photo Showcase */}
+          <div>
             <div style={{
               position: 'relative',
               borderRadius: '32px',
               overflow: 'hidden',
-              boxShadow: 'var(--shadow-lg)',
-              border: '4px solid #FFD166'
+              boxShadow: '0 20px 50px rgba(0, 0, 0, 0.5)',
+              border: '4px solid #FFD166',
+              backgroundColor: '#151C2C'
             }}>
               <img
-                src="/assets/tata/tata_pool.jpg"
-                alt="Otaviano (Tatá) se divertindo"
+                src={heroPhotos[currentPhotoIdx].url}
+                alt={heroPhotos[currentPhotoIdx].title}
                 style={{
                   width: '100%',
                   height: '460px',
-                  objectFit: 'cover'
+                  objectFit: 'cover',
+                  transition: 'all 0.5s ease-in-out'
                 }}
               />
               <div style={{
@@ -107,12 +124,40 @@ export default function Home() {
                 padding: '1.75rem 1.5rem 1.25rem 1.5rem',
                 color: '#FFFFFF'
               }}>
-                <h3 style={{ fontFamily: 'Fredoka, sans-serif', fontSize: '1.4rem', color: '#FFD166', marginBottom: '4px' }}>
-                  Oi! Eu sou o Otaviano (Tatá) 👦🏻💦
-                </h3>
-                <p style={{ fontSize: '0.9rem', color: '#E2E8F0' }}>
-                  "Amo brincar, criar experimentos e desenhar etiquetas com meus colegas da escola para deixar o estudo super divertido!"
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
+                  <h3 style={{ fontFamily: 'Fredoka, sans-serif', fontSize: '1.4rem', color: '#FFD166' }}>
+                    Oi! Eu sou o Otaviano (Tatá) 👦🏻💡
+                  </h3>
+                  <span style={{ fontSize: '0.75rem', background: 'rgba(255,255,255,0.2)', padding: '2px 8px', borderRadius: '999px' }}>
+                    Foto {currentPhotoIdx + 1} de {heroPhotos.length}
+                  </span>
+                </div>
+                <p style={{ fontSize: '0.9rem', color: '#E2E8F0', marginBottom: '0.75rem' }}>
+                  "{heroPhotos[currentPhotoIdx].caption}"
                 </p>
+
+                {/* Photo Selector Thumbnails */}
+                <div style={{ display: 'flex', gap: '8px' }}>
+                  {heroPhotos.map((photo, idx) => (
+                    <button
+                      key={idx}
+                      onClick={() => setCurrentPhotoIdx(idx)}
+                      style={{
+                        width: '40px',
+                        height: '40px',
+                        borderRadius: '10px',
+                        overflow: 'hidden',
+                        border: currentPhotoIdx === idx ? '2px solid #FFD166' : '2px solid transparent',
+                        opacity: currentPhotoIdx === idx ? 1 : 0.6,
+                        cursor: 'pointer',
+                        padding: 0,
+                        background: 'none'
+                      }}
+                    >
+                      <img src={photo.url} alt={photo.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -289,7 +334,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* DIY SCIENCE LAB TEASER */}
+      {/* DIY SCIENCE LAB TEASER WITH OTAVIANO EXPERIMENT PHOTO */}
       <section style={{
         padding: '5rem 0',
         backgroundColor: '#1B1B3A',
@@ -333,11 +378,11 @@ export default function Home() {
               </Link>
             </div>
 
-            {/* Otaviano Photo in Lab Context */}
+            {/* Otaviano Photos in Lab Context */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
               <img
-                src="/assets/tata/tata_table_red.jpg"
-                alt="Otaviano no laboratório"
+                src="/assets/tata/tata_experiment.jpg"
+                alt="Otaviano fazendo experimentos com fogo e pregos"
                 style={{ width: '100%', height: '240px', objectFit: 'cover', borderRadius: '24px', border: '3px solid #06D6A0' }}
               />
               <img
