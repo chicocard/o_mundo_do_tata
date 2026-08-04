@@ -1,0 +1,247 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap');
+
+:root {
+  --font-heading: 'Fredoka', 'Outfit', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+  --font-mono: 'Space Grotesk', monospace;
+
+  /* Playful-Scientific Palette */
+  --color-cosmic: #1B1B3A;
+  --color-cyan: #118AB2;
+  --color-mint: #06D6A0;
+  --color-yellow: #FFD166;
+  --color-coral: #FF6B6B;
+  --color-purple: #8338EC;
+  --color-pink: #FF007F;
+  --color-bg-light: #F4F7FE;
+  --color-card-light: #FFFFFF;
+  --color-text-dark: #1E293B;
+  --color-text-muted: #64748B;
+  --color-border-light: #E2E8F0;
+
+  /* Shadows */
+  --shadow-sm: 0 4px 12px rgba(27, 27, 58, 0.06);
+  --shadow-md: 0 8px 24px rgba(27, 27, 58, 0.1);
+  --shadow-lg: 0 16px 40px rgba(27, 27, 58, 0.16);
+  --shadow-glow-cyan: 0 0 20px rgba(17, 138, 178, 0.35);
+  --shadow-glow-yellow: 0 0 20px rgba(255, 209, 102, 0.45);
+  --shadow-glow-coral: 0 0 20px rgba(255, 107, 107, 0.4);
+
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-full: 9999px;
+}
+
+body.dark-theme {
+  --color-bg-light: #0B0F19;
+  --color-card-light: #151C2C;
+  --color-text-dark: #F1F5F9;
+  --color-text-muted: #94A3B8;
+  --color-border-light: #2A364F;
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-body);
+}
+
+body {
+  background-color: var(--color-bg-light);
+  color: var(--color-text-dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+  color: var(--color-text-dark);
+}
+
+/* Layout Container */
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Badges & Pills */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.badge-tatart {
+  background: linear-gradient(135deg, #FF6B6B, #FF007F);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-glow-coral);
+  animation: pulseGlimmer 2.5s infinite ease-in-out;
+}
+
+.badge-science {
+  background: linear-gradient(135deg, #118AB2, #06D6A0);
+  color: #FFFFFF;
+}
+
+.badge-fever {
+  background: linear-gradient(135deg, #FFD166, #FF9F1C);
+  color: #1B1B3A;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-cyan), #00B4D8);
+  color: #FFFFFF;
+  box-shadow: 0 8px 20px rgba(17, 138, 178, 0.35);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 12px 28px rgba(17, 138, 178, 0.45);
+}
+
+.btn-accent {
+  background: linear-gradient(135deg, var(--color-coral), var(--color-pink));
+  color: #FFFFFF;
+  box-shadow: 0 8px 20px rgba(255, 107, 107, 0.35);
+}
+
+.btn-accent:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 12px 28px rgba(255, 107, 107, 0.5);
+}
+
+.btn-yellow {
+  background: linear-gradient(135deg, var(--color-yellow), #FF9F1C);
+  color: #1B1B3A;
+  box-shadow: 0 8px 20px rgba(255, 209, 102, 0.4);
+}
+
+.btn-yellow:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 12px 28px rgba(255, 209, 102, 0.6);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--color-cyan);
+  color: var(--color-cyan);
+}
+
+.btn-outline:hover {
+  background: rgba(17, 138, 178, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+  background: var(--color-card-light);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Hand-drawn / Artist Sticker Highlight Box */
+.tatart-box {
+  position: relative;
+  background: linear-gradient(135deg, #FFF0F5, #FFF8E7);
+  border: 3px dashed #FF6B6B;
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  overflow: hidden;
+}
+
+body.dark-theme .tatart-box {
+  background: linear-gradient(135deg, #251325, #1F2238);
+  border-color: #FF007F;
+}
+
+/* Animations */
+@keyframes floatAnim {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+@keyframes pulseGlimmer {
+  0%, 100% { filter: brightness(1); transform: scale(1); }
+  50% { filter: brightness(1.2); transform: scale(1.04); }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-float {
+  animation: floatAnim 4s infinite ease-in-out;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 25s linear infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg-light);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-cyan);
+  border-radius: var(--radius-full);
+}
+
+/* Utilities */
+.text-gradient-space {
+  background: linear-gradient(135deg, #8338EC, #118AB2, #06D6A0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-tata {
+  background: linear-gradient(135deg, #FF6B6B, #FFD166, #FF007F);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
